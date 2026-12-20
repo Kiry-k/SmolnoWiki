@@ -1,0 +1,618 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-cream: #ece5d5;
+  --bg-cream-dark: #d9cfb8;
+  --glass-bg: rgba(235, 232, 224, 0.36);
+  --glass-border: #ece5d5;
+  --text-dark: #141414;
+  --accent-gold: #f4c63d;
+  --radius-frame: 14px;
+  --radius-card: 20px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  line-height: 1.38;
+  padding-bottom: 135px;
+}
+
+.site-header {
+  width: 100%;
+  padding: 18px 24px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background-color: var(--bg-cream);
+}
+
+.header-inner {
+  max-width: 1640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.brand-dark {
+  color: var(--text-dark);
+}
+
+.brand-accent {
+  color: #e4bc49;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s ease;
+}
+
+.main-nav a:hover {
+  opacity: 0.65;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.location-icon {
+  flex-shrink: 0;
+  color: var(--text-dark);
+}
+
+.location-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.history-main {
+  flex: 1;
+  width: 100%;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.history-band {
+  width: 100%;
+  max-width: 1640px;
+  min-height: clamp(720px, 78vh, 880px);
+  margin: 0 auto;
+  padding: 36px 72px;
+  border-radius: var(--radius-frame);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.history-band--origins {
+  background-image:
+    linear-gradient(120deg, rgba(64, 52, 34, 0.2), rgba(145, 118, 72, 0.22)),
+    url("../img/4.png"),
+    url("../img/4.jpg");
+}
+
+.history-band--resort {
+  background-image:
+    linear-gradient(120deg, rgba(34, 56, 72, 0.2), rgba(112, 146, 168, 0.22)),
+    url("../img/5.png"),
+    url("../img/5.jpg");
+}
+
+.history-band--ecology {
+  background-image:
+    linear-gradient(120deg, rgba(42, 58, 44, 0.2), rgba(112, 134, 96, 0.22)),
+    url("../img/6.png"),
+    url("../img/6.jpg");
+}
+
+.glass-card {
+  max-width: 560px;
+  padding: 28px 34px;
+  border-radius: var(--radius-card);
+  background-color: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.glass-card--intro {
+  max-width: 780px;
+}
+
+.glass-card--top-left {
+  align-self: flex-start;
+}
+
+.glass-card--bottom-right {
+  align-self: flex-end;
+}
+
+.glass-card--top-right {
+  align-self: flex-end;
+}
+
+.glass-card--bottom-left {
+  align-self: flex-start;
+}
+
+.history-heading {
+  font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Liberation Sans", sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.text-accent {
+  color: var(--accent-gold);
+}
+
+.history-text {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-dark);
+}
+
+.history-text + .history-text {
+  margin-top: 12px;
+}
+
+.history-text--left {
+  text-align: left;
+}
+
+.history-text--right {
+  text-align: right;
+}
+
+.site-footer {
+ width: 100%;
+  background-color: var(--bg-cream-dark);
+  padding: 28px 20px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  bottom: -200px;
+  left: 0;
+  z-index: 1000;
+  transition: bottom 0.4s ease-in-out;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+}
+.site-footer.visible {
+  bottom: 0;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.social-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--text-dark);
+  color: var(--bg-cream-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.social-circle:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.footer-links {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4a4337;
+}
+
+@media (max-width: 960px) {
+  .site-header {
+    padding: 16px 20px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .main-nav {
+    gap: 18px;
+  }
+
+  .history-main {
+    padding: 0 16px 20px;
+  }
+
+  .history-band {
+    min-height: 540px;
+    padding: 24px 20px;
+  }
+
+  .glass-card {
+    max-width: 100%;
+    padding: 22px 20px;
+  }
+
+  .history-heading {
+    font-size: 32px;
+  }
+
+  .history-text {
+    font-size: 15.5px;
+  }
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-cream: #ece5d5;
+  --bg-cream-dark: #d9cfb8;
+  --glass-bg: rgba(235, 232, 224, 0.36);
+  --glass-border: #ece5d5;
+  --text-dark: #141414;
+  --accent-gold: #f4c63d;
+  --radius-frame: 14px;
+  --radius-card: 20px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  line-height: 1.38;
+  padding-bottom: 150px;
+}
+
+.site-header {
+  width: 100%;
+  padding: 18px 24px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background-color: var(--bg-cream);
+}
+
+.header-inner {
+  max-width: 1640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.brand-dark {
+  color: var(--text-dark);
+}
+
+.brand-accent {
+  color: #e4bc49;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s ease;
+}
+
+.main-nav a:hover {
+  opacity: 0.65;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.location-icon {
+  flex-shrink: 0;
+  color: var(--text-dark);
+}
+
+.location-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.facts-main {
+  flex: 1;
+  width: 100%;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fact-band {
+  width: 100%;
+  max-width: 1640px;
+  min-height: clamp(720px, 78vh, 880px);
+  margin: 0 auto;
+  padding: 36px 72px;
+  border-radius: var(--radius-frame);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.fact-band--archaeology {
+  background-image:
+    linear-gradient(120deg, rgba(64, 52, 34, 0.2), rgba(145, 118, 72, 0.22)),
+    url("../img/2.png");
+}
+
+.fact-band--nature {
+  background-image:
+    linear-gradient(120deg, rgba(34, 56, 48, 0.2), rgba(92, 128, 96, 0.22)),
+    url("../img/3.png");
+}
+
+.glass-card {
+  max-width: 560px;
+  padding: 28px 34px;
+  border-radius: var(--radius-card);
+  background-color: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.glass-card--top-left {
+  max-width: 780px;
+  align-self: flex-start;
+}
+
+.glass-card--bottom-right {
+  align-self: flex-end;
+}
+
+.glass-card--top-right {
+  align-self: flex-end;
+}
+
+.glass-card--bottom-left {
+  align-self: flex-start;
+}
+
+.facts-heading {
+  font-family: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Liberation Sans", sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.text-accent {
+  color: var(--accent-gold);
+}
+
+.fact-text {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--text-dark);
+}
+
+.fact-text + .fact-text {
+  margin-top: 12px;
+}
+
+.site-footer {
+   width: 100%;
+  background-color: var(--bg-cream-dark);
+  padding: 28px 20px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: fixed;
+  bottom: -200px;
+  left: 0;
+  z-index: 1000;
+  transition: bottom 0.4s ease-in-out;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+}
+.site-footer.visible {
+  bottom: 0;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.social-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--text-dark);
+  color: var(--bg-cream-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.social-circle:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.footer-links {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4a4337;
+}
+
+@media (max-width: 960px) {
+  .site-header {
+    padding: 16px 20px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .main-nav {
+    gap: 18px;
+  }
+
+  .facts-main {
+    padding: 0 16px 20px;
+  }
+
+  .fact-band {
+    min-height: 540px;
+    padding: 24px 20px;
+  }
+
+  .glass-card {
+    max-width: 100%;
+    padding: 22px 20px;
+  }
+
+  .facts-heading {
+    font-size: 32px;
+  }
+
+  .fact-text {
+    font-size: 15.5px;
+  }
+}
